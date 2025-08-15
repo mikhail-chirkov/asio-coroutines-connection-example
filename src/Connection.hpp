@@ -36,7 +36,6 @@ class Connection {
 
   /// @brief Stop both coroutines through thread-safe asio::post
   auto stop() -> void {
-    // send terminal  stop to context?
     asio::post(_socket.get_executor(), [&]() {
       _readSignal.emit(asio::cancellation_type::terminal);
       _writeSignal.emit(asio::cancellation_type::terminal);
@@ -48,7 +47,7 @@ class Connection {
   auto writeChannel() -> auto& { return _writeChannel; }
 
  private:
-  /// @brief This coroutine reads data from the socket and feeds in to the
+  /// @brief This coroutine reads data from the socket and feeds it to the
   /// Message-level parser
   template <typename Rep, typename Period>
   auto readCoroutine(std::chrono::duration<Rep, Period> heartbeatTimeout)
